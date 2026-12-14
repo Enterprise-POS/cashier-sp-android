@@ -7,8 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.pos.cashiersp.common.Resource
 import com.pos.cashiersp.model.domain.Expense
 import com.pos.cashiersp.model.domain.ExpenseCategory
-import com.pos.cashiersp.model.dto.DateFilter
-import com.pos.cashiersp.model.dto.QueryFilter
+import com.pos.cashiersp.model.dto.request_body.DateFilter
+import com.pos.cashiersp.model.dto.request_body.QueryFilter
 import com.pos.cashiersp.model.dto.request_body.ExpenseRequestBody
 import com.pos.cashiersp.model.dto.request_body.SearchExpensesRequestBody
 import com.pos.cashiersp.model.dto.toDomain

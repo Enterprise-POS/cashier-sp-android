@@ -14,7 +14,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.compose.material3.DrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -24,6 +27,8 @@ import androidx.navigation.navArgument
 import com.pos.cashiersp.BuildConfig
 import com.pos.cashiersp.presentation.bluetooth_settings.BluetoothSettingsScreen
 import com.pos.cashiersp.presentation.cashier.CashierScreen
+import com.pos.cashiersp.presentation.cashier.component.GeneralAlertDialog
+import com.pos.cashiersp.presentation.cashier.component.GeneralAlertDialogStatus
 import com.pos.cashiersp.presentation.global_component.CashierDrawer
 import com.pos.cashiersp.presentation.greeting.GreetingScreen
 import com.pos.cashiersp.presentation.invoice_detail.InvoiceDetailScreen
@@ -39,10 +44,21 @@ import com.pos.cashiersp.presentation.stock_management.StockManagementScreen
 import com.pos.cashiersp.presentation.transaction_history.TransactionHistoryScreen
 import com.pos.cashiersp.presentation.ui.theme.CashierSPTheme
 import com.pos.cashiersp.presentation.util.checkBluetoothCompatible
+import com.pos.cashiersp.presentation.util.JwtStore
+import com.pos.cashiersp.presentation.util.MyCookieImpl
+import com.pos.cashiersp.presentation.util.UnauthorizedNotifier
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @Inject
+    lateinit var unauthorizedNotifier: UnauthorizedNotifier
+
+    @Inject
+    lateinit var cookieJar: MyCookieImpl
+
     private val bluetoothManager by lazy {
         applicationContext.getSystemService(BluetoothManager::class.java)
     }
@@ -65,6 +81,8 @@ class MainActivity : ComponentActivity() {
             setContent {
                 CashierSPTheme {
                     val navController: NavHostController = rememberNavController()
+                    // Mirrors app-wide 401 state to show the sign-in prompt over the active destination.
+                    val showUnauthorizedDialog by unauthorizedNotifier.isUnauthorized.collectAsState()
                     CashierDrawer(navController) { drawerState: DrawerState ->
                         NavHost(
                             navController = navController,
@@ -141,6 +159,30 @@ class MainActivity : ComponentActivity() {
                             composable(route = Screen.EXPENSES) {
                                 ExpenseScreen(navController)
                             }
+                        }
+
+                        // Prompt on unauthorized requests; Login clears the session and opens sign-in.
+                        if (showUnauthorizedDialog) {
+                            GeneralAlertDialog(
+                                self = GeneralAlertDialogStatus.error(
+                                    title = "Sign in required",
+                                    message = "Your session has expired or is no longer authorized. Please sign in again."
+                                ),
+                                confirmText = "Login",
+                                cancelText = "Close",
+                                onDismissRequest = { unauthorizedNotifier.dismiss() },
+                                onConfirmation = {
+                                    lifecycleScope.launch {
+                                        JwtStore(applicationContext).clearToken()
+                                        cookieJar.clear()
+                                        unauthorizedNotifier.dismiss()
+                                        navController.navigate(Screen.LOGIN_REGISTER) {
+                                            popUpTo(0) { inclusive = true }
+                                            launchSingleTop = true
+                                        }
+                                    }
+                                }
+                            )
                         }
                     }
                 }

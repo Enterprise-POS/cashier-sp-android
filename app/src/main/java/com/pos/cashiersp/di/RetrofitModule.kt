@@ -63,9 +63,17 @@ object RetrofitModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(cookieJar: MyCookieImpl): OkHttpClient {
+    fun provideOkHttpClient(
+        cookieJar: MyCookieImpl,
+        unauthorizedInterceptor: UnauthorizedInterceptor
+    ): OkHttpClient {
         return OkHttpClient.Builder()
+            // Reuse the session cookie on requests and retain cookies returned by the server.
             .cookieJar(cookieJar)
+
+            // Handle protected-request 401 responses consistently across the app.
+            .addInterceptor(unauthorizedInterceptor)
+
             .build()
     }
 

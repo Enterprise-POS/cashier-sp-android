@@ -9,7 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.pos.cashiersp.common.Resource
 import com.pos.cashiersp.model.domain.PurchasedItem
 import com.pos.cashiersp.model.dto.CashierItem
-import com.pos.cashiersp.model.dto.DateFilter
+import com.pos.cashiersp.model.dto.request_body.DateFilter
 import com.pos.cashiersp.model.dto.response_body.PurchasedItemListLogsResponse
 import com.pos.cashiersp.model.dto.toDomain
 import com.pos.cashiersp.model.room_entity.toCashierItem
@@ -27,9 +27,9 @@ import com.pos.cashiersp.presentation.item_sales_log.ItemSalesLogEvent.OnSetDraf
 import com.pos.cashiersp.presentation.item_sales_log.ItemSalesLogEvent.OnSetFilterSheetState
 import com.pos.cashiersp.presentation.item_sales_log.ItemSalesLogEvent.OnSetScopeSelector
 import com.pos.cashiersp.presentation.util.CalendarChipUtils
-import com.pos.cashiersp.presentation.util.Filter
-import com.pos.cashiersp.presentation.util.PurchasedItemListLogsRequestBody
-import com.pos.cashiersp.presentation.util.SortColumn
+import com.pos.cashiersp.model.dto.request_body.Filter
+import com.pos.cashiersp.model.dto.request_body.PurchasedItemListLogsRequestBody
+import com.pos.cashiersp.model.dto.request_body.SortColumn
 import com.pos.cashiersp.presentation.util.StateStatus
 import com.pos.cashiersp.use_case.DataStoreUseCase
 import com.pos.cashiersp.use_case.DatabaseCacheMetadataUseCase

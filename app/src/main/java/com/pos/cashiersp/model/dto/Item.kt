@@ -3,6 +3,7 @@ package com.pos.cashiersp.model.dto
 
 import com.google.gson.annotations.SerializedName
 import com.pos.cashiersp.controller.ReceiptLineItem
+import com.pos.cashiersp.model.domain.CartItem
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -27,6 +28,19 @@ data class Item(
     @SerializedName("base_price_snapshot")
     val basePriceSnapshot: Int
 )
+
+fun CartItem.toTransactionItem(): Item {
+    val unitPrice = storeStock.price
+    return Item(
+        itemId = item.itemId,
+        quantity = quantity,
+        storePriceSnapshot = unitPrice,
+        discountAmount = 0,
+        totalAmount = unitPrice * quantity,
+        itemNameSnapshot = item.itemName,
+        basePriceSnapshot = item.basePrice
+    )
+}
 
 fun Item.toReceiptLine(): ReceiptLineItem {
     return ReceiptLineItem(

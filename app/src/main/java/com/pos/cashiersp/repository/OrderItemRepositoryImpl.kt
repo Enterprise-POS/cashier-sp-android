@@ -2,13 +2,13 @@ package com.pos.cashiersp.repository
 
 import com.pos.cashiersp.common.HTTPStatus
 import com.pos.cashiersp.model.CashierApi
-import com.pos.cashiersp.model.dto.CreateTransactionParams
+import com.pos.cashiersp.model.dto.request_body.CreateTransactionParams
 import com.pos.cashiersp.model.dto.FindTransactionsByIdDto
 import com.pos.cashiersp.model.dto.SearchTransactionsDto
-import com.pos.cashiersp.model.dto.TransactionResponse
+import com.pos.cashiersp.model.dto.response_body.TransactionResponse
 import com.pos.cashiersp.model.dto.request_body.CancelTransactionBody
 import com.pos.cashiersp.model.dto.response_body.PaymentStatusResponse
-import com.pos.cashiersp.presentation.util.SearchTransactionsRequestBody
+import com.pos.cashiersp.model.dto.request_body.SearchTransactionsRequestBody
 import retrofit2.Response
 
 class OrderItemRepositoryImpl(private val api: CashierApi) : OrderItemRepository {

@@ -4,10 +4,9 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.pos.cashiersp.common.HTTPStatus
 import com.pos.cashiersp.common.Resource
-import com.pos.cashiersp.model.dto.CreateTransactionParams
-import com.pos.cashiersp.model.dto.TransactionResponse
+import com.pos.cashiersp.model.dto.request_body.CreateTransactionParams
+import com.pos.cashiersp.model.dto.response_body.TransactionResponse
 import com.pos.cashiersp.repository.OrderItemRepository
-import com.pos.cashiersp.repository.StoreStockRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import retrofit2.HttpException
