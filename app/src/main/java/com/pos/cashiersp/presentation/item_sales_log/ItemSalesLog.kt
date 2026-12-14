@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.google.gson.annotations.SerializedName
+import com.pos.cashiersp.model.dto.request_body.SortColumn
 import com.pos.cashiersp.presentation.Screen
 import com.pos.cashiersp.presentation.cashier.component.GeneralAlertDialog
 import com.pos.cashiersp.presentation.cashier.component.GeneralAlertDialogStatus

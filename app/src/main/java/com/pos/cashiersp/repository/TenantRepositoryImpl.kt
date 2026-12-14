@@ -5,7 +5,7 @@ import com.pos.cashiersp.model.CashierApi
 import com.pos.cashiersp.model.dto.GetTenantWithUserDto
 import com.pos.cashiersp.model.dto.Tenant
 import com.pos.cashiersp.model.dto.TenantGetMembersDto
-import com.pos.cashiersp.presentation.util.NewTenantRequestBody
+import com.pos.cashiersp.model.dto.request_body.NewTenantRequestBody
 import okhttp3.ResponseBody
 import retrofit2.Response
 import javax.inject.Inject

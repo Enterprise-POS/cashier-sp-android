@@ -17,7 +17,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
@@ -56,7 +55,7 @@ import com.pos.cashiersp.presentation.ui.theme.Gray400
 import com.pos.cashiersp.presentation.ui.theme.Primary
 import com.pos.cashiersp.presentation.ui.theme.Primary300
 import com.pos.cashiersp.presentation.ui.theme.White
-import com.pos.cashiersp.presentation.util.SortColumn
+import com.pos.cashiersp.model.dto.request_body.SortColumn
 
 private fun sortButtonLabel(
     column: SortColumn,

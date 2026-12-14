@@ -4,10 +4,10 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.pos.cashiersp.common.HTTPStatus
 import com.pos.cashiersp.common.Resource
-import com.pos.cashiersp.model.dto.DateFilter
-import com.pos.cashiersp.model.dto.QueryFilter
+import com.pos.cashiersp.model.dto.request_body.DateFilter
+import com.pos.cashiersp.model.dto.request_body.QueryFilter
 import com.pos.cashiersp.model.dto.SearchTransactionsDto
-import com.pos.cashiersp.presentation.util.SearchTransactionsRequestBody
+import com.pos.cashiersp.model.dto.request_body.SearchTransactionsRequestBody
 import com.pos.cashiersp.repository.OrderItemRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow

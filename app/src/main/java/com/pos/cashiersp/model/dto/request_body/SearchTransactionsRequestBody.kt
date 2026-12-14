@@ -1,9 +1,7 @@
-package com.pos.cashiersp.presentation.util
+package com.pos.cashiersp.model.dto.request_body
 
 
 import com.google.gson.annotations.SerializedName
-import com.pos.cashiersp.model.dto.DateFilter
-import com.pos.cashiersp.model.dto.QueryFilter
 import kotlinx.serialization.Serializable
 
 @Serializable

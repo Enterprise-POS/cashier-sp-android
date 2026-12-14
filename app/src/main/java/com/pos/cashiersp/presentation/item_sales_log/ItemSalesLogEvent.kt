@@ -1,7 +1,6 @@
 package com.pos.cashiersp.presentation.item_sales_log
 
-import com.pos.cashiersp.model.dto.CashierItem
-import com.pos.cashiersp.presentation.util.SortColumn
+import com.pos.cashiersp.model.dto.request_body.SortColumn
 
 sealed class ItemSalesLogEvent {
     data class OnApplyFilter(

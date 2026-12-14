@@ -48,7 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.pos.cashiersp.model.dto.TransactionResponse
+import com.pos.cashiersp.model.dto.response_body.TransactionResponse
 import com.pos.cashiersp.presentation.ui.theme.Primary
 
 @Composable

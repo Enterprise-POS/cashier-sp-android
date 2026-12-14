@@ -4,7 +4,6 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pos.cashiersp.common.Resource
@@ -18,12 +17,12 @@ import com.pos.cashiersp.model.domain.StoreStock
 import com.pos.cashiersp.model.domain.Voucher
 import com.pos.cashiersp.model.dto.CashierItem
 import com.pos.cashiersp.model.dto.VoucherType
-import com.pos.cashiersp.model.dto.CreateTransactionParams
+import com.pos.cashiersp.model.dto.request_body.CreateTransactionParams
 import com.pos.cashiersp.model.dto.StockType
-import com.pos.cashiersp.model.dto.TransactionResponse
+import com.pos.cashiersp.model.dto.response_body.TransactionResponse
 import com.pos.cashiersp.model.dto.toDomain
 import com.pos.cashiersp.model.dto.toTransactionItem
-import com.pos.cashiersp.model.dto.toOrderItemDomain
+import com.pos.cashiersp.model.dto.request_body.toOrderItemDomain
 import com.pos.cashiersp.model.dto.toReceiptLine
 import com.pos.cashiersp.model.room_entity.DatabaseCacheMetadataEntity
 import com.pos.cashiersp.model.room_entity.toCashierItem
@@ -838,7 +837,7 @@ class CashierViewModel @Inject constructor(
                 _inpCashPaymentMethod.value.copy(text = _inpCashPaymentMethod.value.text.dropLast(1))
 
             KeypadNumberElement.CLEAR -> _inpCashPaymentMethod.value = _inpCashPaymentMethod.value.copy(text = "")
-            
+
             else -> _inpCashPaymentMethod.value =
                 _inpCashPaymentMethod.value.copy(text = _inpCashPaymentMethod.value.text + key.uiLabel)
         }

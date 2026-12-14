@@ -1,8 +1,9 @@
-package com.pos.cashiersp.model.dto
+package com.pos.cashiersp.model.dto.request_body
 
 
 import com.google.gson.annotations.SerializedName
 import com.pos.cashiersp.model.domain.OrderItem
+import com.pos.cashiersp.model.dto.Item
 import com.pos.cashiersp.presentation.util.PaymentMethod
 import com.pos.cashiersp.presentation.util.PaymentStatus
 import kotlinx.serialization.Serializable

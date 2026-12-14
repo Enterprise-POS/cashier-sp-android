@@ -7,6 +7,7 @@ import com.pos.cashiersp.model.domain.CartItem
 import com.pos.cashiersp.model.domain.Category
 import com.pos.cashiersp.model.domain.Item as DomainItem
 import com.pos.cashiersp.model.domain.StoreStock
+import com.pos.cashiersp.model.dto.request_body.CreateTransactionParams
 import com.pos.cashiersp.presentation.util.PaymentMethod
 import org.junit.Test
 import java.util.Date

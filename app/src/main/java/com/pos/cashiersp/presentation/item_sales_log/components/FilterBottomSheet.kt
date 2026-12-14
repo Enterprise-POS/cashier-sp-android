@@ -1,6 +1,6 @@
 package com.pos.cashiersp.presentation.item_sales_log.components
 
-import com.pos.cashiersp.presentation.util.SortColumn
+import com.pos.cashiersp.model.dto.request_body.SortColumn
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

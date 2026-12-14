@@ -4,8 +4,8 @@ import com.pos.cashiersp.common.HTTPStatus
 import com.pos.cashiersp.model.CashierApi
 import com.pos.cashiersp.model.dto.LoginResponseDto
 import com.pos.cashiersp.model.dto.SignUpResponseDto
-import com.pos.cashiersp.presentation.util.LoginRequestBody
-import com.pos.cashiersp.presentation.util.SignUpWithEmailAndPasswordRequestBody
+import com.pos.cashiersp.model.dto.request_body.LoginRequestBody
+import com.pos.cashiersp.model.dto.request_body.SignUpWithEmailAndPasswordRequestBody
 import retrofit2.Response
 import javax.inject.Inject
 

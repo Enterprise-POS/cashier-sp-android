@@ -1,4 +1,4 @@
-package com.pos.cashiersp.model.dto
+package com.pos.cashiersp.model.dto.request_body
 
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable

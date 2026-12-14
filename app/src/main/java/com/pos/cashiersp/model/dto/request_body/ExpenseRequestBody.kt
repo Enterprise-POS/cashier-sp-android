@@ -1,8 +1,6 @@
 package com.pos.cashiersp.model.dto.request_body
 
 import com.google.gson.annotations.SerializedName
-import com.pos.cashiersp.model.dto.DateFilter
-import com.pos.cashiersp.model.dto.QueryFilter
 
 // Create + edit. PUT replaces every field, so always send the whole form.
 // Gson skips nulls: a null store_id / expense_category_id is sent as "not set" = whole business / uncategorized
