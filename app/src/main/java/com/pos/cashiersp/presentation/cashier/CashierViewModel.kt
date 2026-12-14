@@ -22,6 +22,7 @@ import com.pos.cashiersp.model.dto.CreateTransactionParams
 import com.pos.cashiersp.model.dto.StockType
 import com.pos.cashiersp.model.dto.TransactionResponse
 import com.pos.cashiersp.model.dto.toDomain
+import com.pos.cashiersp.model.dto.toTransactionItem
 import com.pos.cashiersp.model.dto.toOrderItemDomain
 import com.pos.cashiersp.model.dto.toReceiptLine
 import com.pos.cashiersp.model.room_entity.DatabaseCacheMetadataEntity
@@ -488,19 +489,7 @@ class CashierViewModel @Inject constructor(
             subTotal += lineTotal
             totalQuantity += cartItem.quantity
 
-            repeat(cartItem.quantity) {
-                items.add(
-                    dtoItem(
-                        itemId = cartItem.item.itemId,
-                        quantity = 1,
-                        storePriceSnapshot = cartItem.storeStock.price,
-                        discountAmount = 0,
-                        totalAmount = cartItem.storeStock.price,
-                        itemNameSnapshot = cartItem.item.itemName,
-                        basePriceSnapshot = cartItem.item.basePrice,
-                    )
-                )
-            }
+            items.add(cartItem.toTransactionItem())
         }
 
         val discountAmount = calculateAppliedVoucherDiscount(
